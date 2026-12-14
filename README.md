@@ -15,11 +15,14 @@ C++17, OpenCV 4 ve `std::thread`. OpenCV yalnızca resim okuma/yazma, yeniden bo
 
 ```
 g++ -O2 -std=c++17 -pthread main.cpp -o lab2 `pkg-config --cflags --libs opencv4`
-./lab2              # goruntu.png ile
+./lab2              # goruntu.png ile (sisli dağlar)
+./lab2 dama.png     # eğri dama tahtası ile
 ./lab2 resim.jpg     # başka bir resimle
 ```
 
-Varsayılan görüntü `goruntu.png`: gri tonlu, sisli sıradağlar (1066 × 1600). Seçilme nedeni: gökyüzündeki yumuşak geçişler nicemlemede oluşan basamakları görmeyi kolaylaştırıyor, öndeki koyu dağlarla açık gökyüzü birlikte olduğu için histogram geniş bir aralığa yayılıyor. Resim her durumda gri seviye olarak okunur. Dosya bulunamazsa program yumuşak geçişli bir test resmi üretir (`sonuclar/test_resmi.png`). Sonuç resimleri `sonuclar/` klasörüne kaydedilir; süreler ve sayısal karşılaştırmalar ekrana yazdırılır.
+Varsayılan görüntü `goruntu.png`: gri tonlu, sisli sıradağlar (1066 × 1600). Seçilme nedeni: gökyüzündeki yumuşak geçişler nicemlemede oluşan basamakları görmeyi kolaylaştırıyor, öndeki koyu dağlarla açık gökyüzü birlikte olduğu için histogram geniş bir aralığa yayılıyor. Resim her durumda gri seviye olarak okunur. Dosya bulunamazsa program yumuşak geçişli bir test resmi üretir (`sonuclar/test_resmi.png`).
+
+İkinci görüntü `dama.png`: eğri dama tahtası (1600 × 1066). Bu görüntü neredeyse yalnızca siyah ve beyazdan oluşuyor, ara tonlar sadece karelerin kenarlarında ve kâğıt kıvrımlarında var. Bu yüzden 6 bitlik nicemlemede gözle görülür bir değişiklik olmaz ve histogram iki uçta iki tepeden oluşur. İki görüntü birlikte, nicemlemenin etkisinin görüntünün içeriğine bağlı olduğunu gösteriyor: yumuşak geçişli görüntüde basamaklar oluşur, iki tonlu görüntüde hemen hiçbir şey değişmez. Sonuç resimleri `sonuclar/` klasörüne kaydedilir; süreler ve sayısal karşılaştırmalar ekrana yazdırılır.
 
 ## 1. 8 bitten 6 bite nicemleme
 
